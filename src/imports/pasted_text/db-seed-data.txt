@@ -1,0 +1,138 @@
+-- -------------------------
+-- 1. USERS
+-- -------------------------
+INSERT INTO users (username,password,role) VALUES
+('admin','admin123','admin'),
+('anna','anna123','customer'),
+('mark','mark123','customer'),
+('lisa','lisa123','customer'),
+('john','john123','customer'),
+('maria','maria123','customer');
+
+-- -------------------------
+-- 2. CUSTOMERS
+-- -------------------------
+INSERT INTO customers (user_id,customer_name,email,phone,address) VALUES
+(2,'Anna Cruz','anna@email.com','09123456701','Davao City'),
+(3,'Mark Santos','mark@email.com','09123456702','Panabo City'),
+(4,'Lisa Garcia','lisa@email.com','09123456703','Tagum City'),
+(5,'John Reyes','john@email.com','09123456704','Digos City'),
+(6,'Maria Lopez','maria@email.com','09123456705','Davao City');
+
+-- -------------------------
+-- 3. FLOWERS
+-- -------------------------
+INSERT INTO flowers (flower_name,color,price) VALUES
+('Rose','Red',120),
+('Tulip','Pink',100),
+('Sunflower','Yellow',90),
+('Lily','White',110),
+('Orchid','Purple',150),
+('Daisy','White',80);
+
+-- -------------------------
+-- 4. BOUQUETS
+-- -------------------------
+INSERT INTO bouquets (bouquet_name,flower_id,bouquet_price) VALUES
+('Romantic Rose Bouquet',1,600),
+('Spring Tulip Bouquet',2,500),
+('Sunny Sunflower Bouquet',3,450),
+('Elegant Lily Bouquet',4,550),
+('Royal Orchid Bouquet',5,700),
+('Classic Daisy Bouquet',6,400);
+
+-- -------------------------
+-- 5. INVENTORY
+-- -------------------------
+INSERT INTO inventory (flower_id,stock_quantity) VALUES
+(1,100),
+(2,80),
+(3,60),
+(4,70),
+(5,50),
+(6,90);
+
+-- -------------------------
+-- 6. CART
+-- -------------------------
+INSERT INTO cart (customer_id,bouquet_id,quantity) VALUES
+(1,1,1),
+(2,3,2),
+(3,2,1),
+(4,5,1),
+(5,4,3);
+
+-- -------------------------
+-- 7. DISCOUNTS
+-- -------------------------
+INSERT INTO discounts (promo_code,description,discount_percent,start_date,end_date) VALUES
+('FLOWER10','10% Bouquet Discount',10,'2026-03-01','2026-03-31'),
+('WELCOME5','5% New Customer Discount',5,'2026-01-01','2026-12-31'),
+('LOVE15','Valentines Promo',15,'2026-02-10','2026-02-15');
+
+-- -------------------------
+-- 8. ORDERS
+-- -------------------------
+INSERT INTO orders (customer_id,order_date,total_amount) VALUES
+(1,'2026-03-01',600),
+(2,'2026-03-02',450),
+(3,'2026-03-03',500),
+(4,'2026-03-04',550),
+(5,'2026-03-05',700);
+
+-- -------------------------
+-- 9. ORDER ITEMS
+-- -------------------------
+INSERT INTO order_items (order_id,bouquet_id,quantity,price) VALUES
+(1,1,1,600),
+(2,3,1,450),
+(3,2,1,500),
+(4,4,1,550),
+(5,5,1,700);
+
+-- -------------------------
+-- 10. PAYMENTS
+-- -------------------------
+INSERT INTO payments (order_id,payment_method,payment_date,amount,payment_status) VALUES
+(1,'GCash','2026-03-01',600,'Paid'),
+(2,'Cash on Delivery','2026-03-02',450,'Pending'),
+(3,'GCash','2026-03-03',500,'Paid'),
+(4,'Debit Card','2026-03-04',550,'Paid'),
+(5,'GCash','2026-03-05',700,'Paid');
+
+-- -------------------------
+-- 11. DELIVERY
+-- -------------------------
+INSERT INTO delivery (order_id,delivery_address,delivery_date,delivery_status) VALUES
+(1,'Davao City','2026-03-02','Delivered'),
+(2,'Panabo City','2026-03-03','Out for Delivery'),
+(3,'Tagum City','2026-03-04','Processing'),
+(4,'Digos City','2026-03-05','Delivered'),
+(5,'Davao City','2026-03-06','Processing');
+
+-- -------------------------
+-- 12. ORDER STATUS
+-- -------------------------
+INSERT INTO order_status (order_id,status) VALUES
+(1,'Completed'),
+(2,'Shipping'),
+(3,'Processing'),
+(4,'Completed'),
+(5,'Processing');
+
+-- -------------------------
+-- 13. DELIVERY STAFF
+-- -------------------------
+INSERT INTO delivery_staff (username,password,full_name,phone) VALUES
+('rider1','rider123','Carlos Mendoza','09123450001'),
+('rider2','rider123','Miguel Lopez','09123450002'),
+('rider3','rider123','Juan Dela Cruz','09123450003');
+
+-- -------------------------
+-- 14. DELIVERY LOGS
+-- -------------------------
+INSERT INTO delivery_logs (delivery_id,delivery_staff_id,status_update,notes) VALUES
+(1,1,'Picked up order','Bouquet picked up from shop'),
+(1,1,'Delivered','Customer received bouquet'),
+(2,2,'Out for delivery','Heading to customer address'),
+(3,3,'Preparing delivery','Waiting for pickup');

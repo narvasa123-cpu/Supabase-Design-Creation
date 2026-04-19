@@ -1,0 +1,95 @@
+/* Rose Petal Background Animation */
+.rose-petal-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.rose-petal {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: radial-gradient(ellipse at center, #ff69b4 0%, #ff1493 50%, #ff69b4 100%);
+  border-radius: 50% 0 50% 0;
+  opacity: 0.6;
+  animation: fall linear infinite;
+  transform-origin: center;
+}
+
+.rose-petal:nth-child(2n) {
+  background: radial-gradient(ellipse at center, #ffb6c1 0%, #ff69b4 50%, #ffb6c1 100%);
+  border-radius: 0 50% 0 50%;
+}
+
+.rose-petal:nth-child(3n) {
+  background: radial-gradient(ellipse at center, #ffc0cb 0%, #ffb6c1 50%, #ffc0cb 100%);
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-100px) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Static rose petal pattern background */
+.rose-petal-pattern {
+  background-color: #fff5f7;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(255, 182, 193, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 90% 80%, rgba(255, 105, 180, 0.2) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(255, 192, 203, 0.15) 0%, transparent 50%);
+  background-attachment: fixed;
+}
+
+/* Leaflet Map Styles */
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  border-radius: 8px;
+}
+
+.delivery-marker {
+  background-color: #ec4899;
+  border: 3px solid white;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.rider-marker {
+  background-color: #10b981;
+  border: 3px solid white;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+}
